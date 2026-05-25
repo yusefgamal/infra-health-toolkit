@@ -1,0 +1,8 @@
+services:
+  infra-health:
+    build: .
+    command: ["check", "--config", "examples/healthcheck.yml", "--format", "markdown"]
+    volumes:
+      - ./examples:/app/examples:ro
+      - ./reports:/app/reports
+

@@ -1,0 +1,24 @@
+thresholds:
+  cpu_percent_warn: 80
+  memory_percent_warn: 85
+  disk_percent_warn: 90
+  ssl_expiry_days_warn: 30
+
+http_checks:
+  - name: GitHub
+    url: https://github.com
+    expected_status: 200
+    timeout_seconds: 5
+
+tcp_checks:
+  - name: GitHub HTTPS
+    host: github.com
+    port: 443
+    timeout_seconds: 5
+
+ssl_checks:
+  - name: GitHub TLS
+    host: github.com
+    port: 443
+    timeout_seconds: 5
+
